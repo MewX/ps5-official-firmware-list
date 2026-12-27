@@ -269,71 +269,36 @@
     </section>
   </main>
 
-  <!-- Multi-Column PlayStation-Inspired Footer -->
+  <!-- Compact PlayStation-Inspired Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <div class="footer-brand">
-            <span class="brand-emblem brand-emblem--sm" aria-hidden="true">
-              <svg viewBox="0 0 40 36" width="36" height="32" fill="none">
-                <rect width="40" height="36" rx="8" fill="#0070D1"/>
-                <text x="20" y="23.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4" fill="#ffffff">PS5</text>
-              </svg>
-            </span>
-            <div>
-              <div class="footer-brand-title">PS5 Official Firmware List</div>
-              <div class="footer-brand-host">ps5.mewx.org</div>
-            </div>
-          </div>
-          <p class="footer-desc">
-            Open-source PlayStation 5 official firmware checksum reference, automatically built from the
-            repository's <code>README.md</code>. Security researchers may reach out via GitHub issues.
-          </p>
-          <p class="footer-meta">
-            Last built: <time datetime="{{GENERATED_AT}}">{{GENERATED_AT}}</time>
-          </p>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="brand-emblem brand-emblem--sm" aria-hidden="true">
+            <svg viewBox="0 0 40 36" width="32" height="29" fill="none">
+              <rect width="40" height="36" rx="8" fill="#0070D1"/>
+              <text x="20" y="23.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4" fill="#ffffff">PS5</text>
+            </svg>
+          </span>
+          <span class="footer-brand-title">PS5 Firmware List</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="footer-meta">Built <time datetime="{{GENERATED_AT}}">{{GENERATED_DATE}}</time></span>
         </div>
 
-        <div class="footer-col">
-          <h3 class="footer-heading">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="#latest">Latest Firmware ({{LATEST_VERSION}})</a></li>
-            <li><a href="#firmware-list">Full Checksum Table</a></li>
-            <li><a href="#verify">Local Verification Guide</a></li>
-            <li><a href="#update-urls">Update List URL Anatomy</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Data &amp; Source</h3>
-          <ul class="footer-links">
-            <li><a href="firmwares.json">Full Catalog JSON</a></li>
-            <li><a href="latest.json">Latest Release JSON</a></li>
-            <li><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li>
-            <li><a href="{{REPO_URL}}/pulls" target="_blank" rel="noopener noreferrer">Contribute via Pull Request ↗</a></li>
-            <li><a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">Report an Issue ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">References</h3>
-          <ul class="footer-links">
-            <li><a href="{{OFFICIAL_DOWNLOAD_URL}}" target="_blank" rel="noopener noreferrer">Official PS5 System Software ↗</a></li>
-            <li><a href="https://darthsternie.net/ps5-firmwares/" target="_blank" rel="noopener noreferrer">Darthsternie PS5 Archive ↗</a></li>
-            <li><a href="https://www.psdevwiki.com/ps5/Official_Firmware" target="_blank" rel="noopener noreferrer">PSDevWiki Official Firmware ↗</a></li>
-            <li><a href="{{REPO_URL}}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License ↗</a></li>
-          </ul>
-        </div>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="firmwares.json">JSON API</a>
+          <a href="latest.json">Latest JSON</a>
+          <a href="{{OFFICIAL_DOWNLOAD_URL}}" target="_blank" rel="noopener noreferrer">Sony Support ↗</a>
+          <a href="https://www.psdevwiki.com/ps5/Official_Firmware" target="_blank" rel="noopener noreferrer">PSDevWiki ↗</a>
+          <a class="back-to-top" href="#top">Top ↑</a>
+        </nav>
       </div>
 
       <div class="footer-bottom">
         <p class="footer-disclaimer">
-          © {{CURRENT_YEAR}} MewX &amp; Contributors · Apache-2.0 License. Unofficial community-maintained
-          checksum index — not affiliated with, endorsed by, or connected to Sony Interactive Entertainment Inc.
-          PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc.
+          © {{CURRENT_YEAR}} MewX · <a href="{{REPO_URL}}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a> · Unofficial community index, not affiliated with Sony Interactive Entertainment.
         </p>
-        <a class="back-to-top" href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>

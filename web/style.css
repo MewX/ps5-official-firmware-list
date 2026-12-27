@@ -1142,8 +1142,8 @@ a:hover {
 .cmd-block {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
+  gap: 8px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -1151,7 +1151,7 @@ a:hover {
 }
 
 .cmd-block code {
-  font-size: 12px;
+  font-size: 11.25px;
   min-width: 0;
   flex: 1 1 auto;
   overflow-x: auto;
@@ -1208,120 +1208,93 @@ a:hover {
   flex-shrink: 0;
 }
 
-/* Multi-Column PlayStation Footer */
+/* Compact PlayStation Footer */
 .site-footer {
   background: linear-gradient(180deg, #002057 0%, #001538 100%);
   color: #c8d7ee;
-  border-top: 4px solid #0070d1;
-  padding: 64px 0 36px;
+  border-top: 3px solid #0070d1;
+  padding: 36px 0 32px;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, 1.45fr) repeat(3, minmax(150px, 1fr));
-  gap: 44px;
-  padding-bottom: 40px;
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .footer-brand {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
 }
 
 .footer-brand-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
 }
 
-.footer-brand-host {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: #82c0ff;
-}
-
-.footer-desc {
-  margin: 0 0 14px;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: rgba(208, 224, 248, 0.84);
-  max-width: 380px;
-}
-
-.footer-desc code {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 12px;
+.footer-sep {
+  color: rgba(180, 204, 238, 0.45);
 }
 
 .footer-meta {
-  margin: 0;
-  font-size: 12px;
+  font-size: 12.5px;
   font-family: var(--font-mono);
-  color: rgba(180, 204, 238, 0.72);
+  color: rgba(180, 204, 238, 0.78);
 }
 
-.footer-heading {
-  margin: 0 0 16px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.footer-nav {
   display: flex;
-  flex-direction: column;
-  gap: 11px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
 }
 
-.footer-links a {
+.footer-nav a {
   font-size: 13.5px;
-  color: rgba(212, 228, 250, 0.86);
+  font-weight: 500;
+  color: rgba(218, 232, 252, 0.88);
 }
 
-.footer-links a:hover {
+.footer-nav a:hover {
   color: #ffffff;
   text-decoration: underline;
 }
 
 .footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 26px;
+  padding-top: 18px;
   font-size: 12.5px;
-  color: rgba(186, 206, 236, 0.78);
+  color: rgba(186, 206, 236, 0.74);
 }
 
 .footer-disclaimer {
   margin: 0;
-  max-width: 920px;
+}
+
+.footer-disclaimer a {
+  color: #93ccff;
 }
 
 .back-to-top {
-  color: #ffffff;
-  font-weight: 600;
+  color: #ffffff !important;
+  font-weight: 600 !important;
   white-space: nowrap;
-  padding: 7px 14px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .back-to-top:hover {
   background: #0070d1;
   border-color: #0070d1;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 /* Toast Notification */
@@ -1364,10 +1337,6 @@ a:hover {
   .anatomy-side {
     flex-direction: row;
     flex-wrap: wrap;
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1513,13 +1482,7 @@ a:hover {
     max-width: 100%;
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
+  .footer-nav {
+    gap: 14px;
   }
 }
