@@ -522,61 +522,35 @@ def _render_entry_row(entry: FirmwareEntry, *, group_pos: str, group_parity: int
     )
 
 
-def render_latest_card(catalog: Catalog) -> str:
+def render_latest_summary(catalog: Catalog) -> str:
     group = catalog.latest_group
     if not group:
         return ""
     head = group[0]
-    rows_html: list[str] = []
-    for entry in group:
-        if entry.sha256:
-            short_hash = f"{entry.sha256[:12]}…{entry.sha256[-8:]}"
-            hash_ui = (
-                f'<code class="latest-hash" title="{_esc(entry.sha256)}">{_esc(short_hash)}</code>'
-                f'<button type="button" class="copy-btn copy-btn--dark" data-copy="{_esc(entry.sha256)}" '
-                f'aria-label="Copy latest {_esc(entry.kind_label)} SHA-256">'
-                f'<span class="copy-btn-label">Copy SHA-256</span></button>'
-            )
-        elif entry.md5:
-            short_hash = f"{entry.md5[:10]}…{entry.md5[-6:]}"
-            hash_ui = (
-                f'<code class="latest-hash" title="{_esc(entry.md5)}">MD5 { _esc(short_hash) }</code>'
-                f'<button type="button" class="copy-btn copy-btn--dark" data-copy="{_esc(entry.md5)}" '
-                f'aria-label="Copy latest {_esc(entry.kind_label)} MD5">'
-                f'<span class="copy-btn-label">Copy MD5</span></button>'
-            )
-        else:
-            note = entry.sha256_note or entry.md5_note or "Pending Sony update"
-            hash_ui = f'<span class="latest-pending">{_esc(note)}</span>'
-
-        size_meta = entry.size_display or entry.size_note or "Size pending"
-        rows_html.append(
-            f'<div class="latest-item">'
-            f'<div class="latest-item-top">'
-            f'<span class="badge badge--{_esc(entry.kind)} badge--on-dark">{_esc(entry.kind_label)}</span>'
-            f'<span class="latest-size">{_esc(size_meta)}</span>'
-            f"</div>"
-            f'<div class="latest-item-hash">{hash_ui}</div>'
-            f"</div>"
+    incomplete = [entry for entry in group if entry.status != "complete"]
+    status_note = ""
+    if incomplete:
+        missing_kinds = ", ".join(entry.kind_label for entry in incomplete)
+        status_note = (
+            f'<div class="latest-pill-note">Pending checksums: {_esc(missing_kinds)}</div>'
         )
 
-    section_anchor = f"fw-{head.major}"
     return (
-        f'<aside class="latest-card" aria-label="Latest PS5 Firmware">'
-        f'<div class="latest-card-eyebrow">'
+        f'<div class="latest-pill" aria-label="Latest PS5 Firmware">'
+        f'<div class="latest-pill-top">'
         f'<span class="latest-dot" aria-hidden="true"></span>'
-        f"<span>Latest Tracked Firmware</span>"
-        f'<span class="latest-date">{_esc(head.build_date_display)}</span>'
+        f'<span class="latest-pill-label">Latest</span>'
+        f'<span class="latest-pill-date">{_esc(head.build_date_display)}</span>'
         f"</div>"
-        f'<div class="latest-version">{_esc(head.version_short)}</div>'
-        f'<div class="latest-long">{_esc(head.version_long)}</div>'
-        f'<div class="latest-items">{"".join(rows_html)}</div>'
-        f'<div class="latest-actions">'
-        f'<a class="btn btn--primary" href="{_esc(catalog.official_download_url)}" '
-        f'target="_blank" rel="noopener noreferrer">Official Sony Download Page</a>'
-        f'<a class="btn btn--ghost-dark" href="#{_esc(section_anchor)}">Inspect in Table</a>'
+        f'<div class="latest-pill-ver">{_esc(head.version_short)}</div>'
+        f'<div class="latest-pill-long">{_esc(head.version_long)}</div>'
+        f"{status_note}"
+        f'<div class="latest-pill-actions">'
+        f'<a class="btn btn--primary btn--sm" href="{_esc(catalog.official_download_url)}" '
+        f'target="_blank" rel="noopener noreferrer">Official Download ↗</a>'
+        f'<a class="btn btn--ghost-dark btn--sm" href="#fw-{_esc(head.major)}">View Row</a>'
         f"</div>"
-        f"</aside>"
+        f"</div>"
     )
 
 
@@ -724,11 +698,9 @@ def build_site(
     js_ver = _file_hash(js_src)
 
     incomplete_count = catalog.partial_entries + catalog.pending_entries
-    incomplete_stat = (
-        f'<div class="hero-stat hero-stat--warn">'
-        f'<span class="hero-stat-value">{incomplete_count}</span>'
-        f'<span class="hero-stat-label">Partial / Pending</span>'
-        f"</div>"
+    incomplete_meta = (
+        f' <span class="meta-sep" aria-hidden="true">·</span> '
+        f'<span class="hero-meta-warn">{incomplete_count} partial / pending</span>'
         if incomplete_count > 0
         else ""
     )
@@ -759,9 +731,9 @@ def build_site(
         "{{COMPLETE_ENTRIES}}": str(catalog.complete_entries),
         "{{SECTION_COUNT}}": str(len(catalog.sections)),
         "{{MAJOR_RANGE}}": _esc(major_range),
-        "{{INCOMPLETE_STAT_HTML}}": incomplete_stat,
+        "{{INCOMPLETE_META_HTML}}": incomplete_meta,
         "{{INCOMPLETE_FILTER_HTML}}": incomplete_filter,
-        "{{LATEST_CARD_HTML}}": render_latest_card(catalog),
+        "{{LATEST_SUMMARY_HTML}}": render_latest_summary(catalog),
         "{{SECTION_PILLS_HTML}}": render_section_pills(catalog),
         "{{SECTIONS_HTML}}": render_sections_html(catalog),
         "{{GENERATED_AT}}": _esc(generated_at),
