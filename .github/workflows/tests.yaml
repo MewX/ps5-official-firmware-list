@@ -22,15 +22,23 @@ jobs:
       - name: Show the Python version
         run: python3 --version
 
-      # The suite is pure text processing against local file:// fixtures: no
-      # network access and no firmware downloads, so it costs seconds rather
-      # than the gigabytes the real job moves. Standard library only, so there
-      # is nothing to install.
-      - name: Run the test suite
-        run: python3 -m unittest discover -s tests -t . -v
+      # Keep ps5fw.py and update_readme_hashes.py verified under bare stdlib
+      # Python so the firmware-hashes workflow never needs to install packages.
+      - name: Run core stdlib tests
+        run: python3 -m unittest tests/test_ps5fw.py tests/test_update_readme_hashes.py -v
 
-      # A virtualenv rather than a bare pip install: the runner's Python may be
-      # externally managed (PEP 668), which would reject installing into it.
+      # Site generator tests + build smoke check + ruff lint run in a virtualenv
+      # (PEP 668 prevents bare pip install on managed Ubuntu runners).
+      - name: Run site generator tests and build smoke check
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/site/bin/pip" install --quiet -r web/requirements.txt
+          "$RUNNER_TEMP/site/bin/python" -m unittest discover -s tests -t . -v
+          "$RUNNER_TEMP/site/bin/python" build_site.py --output "$RUNNER_TEMP/site-dist"
+          test -s "$RUNNER_TEMP/site-dist/index.html"
+          test -s "$RUNNER_TEMP/site-dist/firmwares.json"
+          test -s "$RUNNER_TEMP/site-dist/latest.json"
+
       - name: Lint
         run: |
           python3 -m venv "$RUNNER_TEMP/lint"
