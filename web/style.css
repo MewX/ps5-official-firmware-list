@@ -369,15 +369,15 @@ a:hover {
   overflow: hidden;
   background: linear-gradient(135deg, #002361 0%, #003791 48%, #0047a8 100%);
   color: #ffffff;
-  padding: 40px 0;
+  padding: 68px 0 72px;
 }
 
 .hero-glow {
   position: absolute;
-  inset: -45% -8% auto auto;
-  width: 620px;
-  height: 620px;
-  background: radial-gradient(circle, rgba(0, 162, 255, 0.24) 0%, rgba(0, 112, 209, 0) 68%);
+  inset: -40% -8% auto auto;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(0, 162, 255, 0.26) 0%, rgba(0, 112, 209, 0) 68%);
   pointer-events: none;
 }
 
@@ -385,7 +385,7 @@ a:hover {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 40px;
+  gap: 48px;
   align-items: center;
 }
 
@@ -394,18 +394,18 @@ a:hover {
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(26px, 2.8vw, 36px);
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.2vw, 42px);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
 .hero-desc {
-  margin: 0 0 14px;
-  max-width: 620px;
-  font-size: 15.5px;
-  line-height: 1.6;
+  margin: 0 0 20px;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.65;
   color: rgba(232, 241, 255, 0.9);
 }
 
@@ -442,12 +442,12 @@ a:hover {
 
 /* Compact Latest Firmware Pill Card */
 .latest-pill {
-  min-width: 310px;
+  min-width: 330px;
   background: rgba(7, 17, 38, 0.54);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(130, 192, 255, 0.26);
   border-radius: var(--radius-lg);
-  padding: 20px 24px;
+  padding: 24px 28px;
   box-shadow: 0 16px 36px rgba(0, 12, 36, 0.3);
 }
 
@@ -1354,6 +1354,10 @@ a:hover {
 
   .primary-nav.is-open {
     display: flex;
+  }
+
+  .hero {
+    padding: 44px 0 48px;
   }
 
   .controls-section {
