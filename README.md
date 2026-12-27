@@ -1,6 +1,9 @@
 # PlayStation 5 Official Firmware List
 The community-contributed PlayStation 5 official firmware list with checksums.
 
+> [!TIP]
+> **Web Version:** Browse a cleaner, non-wrapping table with instant checksum lookup at **[https://ps5.mewx.org](https://ps5.mewx.org)** (automatically generated from this README).
+
 File issues if you have any questions.
 
 > [!IMPORTANT]
