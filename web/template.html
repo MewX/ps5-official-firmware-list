@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 Official Firmware List — SHA-256 &amp; MD5 Checksums</title>
+  <meta name="description" content="Community-maintained PlayStation 5 official firmware checksum index (v{{MAJOR_RANGE}}, latest {{LATEST_VERSION}}). Verify PS5UPDATE.PUP update and recovery images with SHA-256 and MD5.">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PS5 Official Firmware List — SHA-256 &amp; MD5 Checksums">
+  <meta property="og:description" content="Verify official PlayStation 5 system update and recovery PUP files against {{TOTAL_ENTRIES}} tracked firmware images (latest {{LATEST_VERSION}}).">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta name="theme-color" content="#003791">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230070D1'/%3E%3Cstop offset='100%25' stop-color='%23003791'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,-apple-system,Segoe UI,Arial,sans-serif' font-size='24' font-weight='800' letter-spacing='-1' fill='%23ffffff'%3EPS5%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5fw-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v={{CSS_VERSION}}">
+</head>
+<body id="top">
+  <a class="skip-link" href="#firmware-list">Skip to firmware table</a>
+
+  <!-- Top Utility Bar (PlayStation / Sony web style) -->
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="utility-brand">
+        <span class="utility-wordmark">PS5.MEWX.ORG</span>
+        <span class="utility-sep" aria-hidden="true">·</span>
+        <span class="utility-tag">Unofficial Community Checksum Index</span>
+      </div>
+      <div class="utility-actions">
+        <a class="utility-link" href="firmwares.json">JSON API</a>
+        <a class="utility-link utility-link--hide-xs" href="latest.json">Latest JSON</a>
+        <a class="utility-link" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light / dark theme">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle-text" id="theme-toggle-text">Theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 36" width="40" height="36" fill="none">
+            <rect width="40" height="36" rx="9" fill="url(#ps-grad)"/>
+            <defs>
+              <linearGradient id="ps-grad" x1="0" y1="0" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0070D1"/>
+                <stop offset="100%" stop-color="#003791"/>
+              </linearGradient>
+            </defs>
+            <text x="20" y="23.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4" fill="#ffffff">PS5</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">PS5 Official Firmware List</span>
+          <span class="brand-subtitle">SHA-256 &amp; MD5 Verification Catalog</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#latest">Latest</a>
+        <a class="nav-link" href="#firmware-list">Firmware List</a>
+        <a class="nav-link" href="#verify">Verify Guide</a>
+        <a class="nav-link" href="#update-urls">Update URLs</a>
+        <a class="btn btn--nav-cta" href="{{OFFICIAL_DOWNLOAD_URL}}" target="_blank" rel="noopener noreferrer">
+          Sony Support <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="latest">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-badge">Auto-Built from GitHub README</span>
+            <span class="kicker-meta">Updated {{GENERATED_DATE}}</span>
+          </div>
+          <h1 class="hero-title">PlayStation 5 Official Firmware Checksums</h1>
+          <p class="hero-desc">
+            Verify the integrity of official PS5 system software <code>PS5UPDATE.PUP</code> update and
+            recovery images against community-verified SHA-256 and MD5 checksums. Built directly from the
+            single-source repository table for crisp, zero-wrap readability.
+          </p>
+          <div class="hero-stats" aria-label="Catalog statistics">
+            <div class="hero-stat">
+              <span class="hero-stat-value">{{TOTAL_ENTRIES}}</span>
+              <span class="hero-stat-label">Tracked Images</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">{{MAJOR_RANGE}}</span>
+              <span class="hero-stat-label">{{SECTION_COUNT}} Major Releases</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">{{COMPLETE_ENTRIES}}</span>
+              <span class="hero-stat-label">Dual-Hash Verified</span>
+            </div>
+            {{INCOMPLETE_STAT_HTML}}
+          </div>
+        </div>
+
+        {{LATEST_CARD_HTML}}
+      </div>
+    </section>
+
+    <!-- Important Policy Notice -->
+    <section class="notice-strip" aria-label="Important notice">
+      <div class="container">
+        <div class="notice-card">
+          <div class="notice-icon" aria-hidden="true">i</div>
+          <div class="notice-body">
+            <strong>No firmware binaries are hosted here.</strong>
+            Download the latest official firmware directly from
+            <a href="{{OFFICIAL_DOWNLOAD_URL}}" target="_blank" rel="noopener noreferrer">PlayStation Support</a>
+            (or another source), then verify its SHA-256 / MD5 checksum against this catalog before installing.
+            Security researchers working on PS5 research may contact the maintainer via
+            <a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Instant Hash Verifier & Filters -->
+    <section class="controls-section" id="firmware-list" aria-label="Search and filter firmware catalog">
+      <div class="container">
+        <div class="controls-card">
+          <div class="search-row">
+            <label class="sr-only" for="search-input">Search firmware versions or paste SHA-256 / MD5 checksum</label>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M13.6 13.6L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Paste a SHA-256 or MD5 hash to verify, or search version / build date (e.g. 14.42, 2026-12, sys_ex)…"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button type="button" id="search-clear" class="search-clear" hidden aria-label="Clear search">×</button>
+            </div>
+          </div>
+
+          <!-- Instant Hash Verification Result -->
+          <div id="verify-banner" class="verify-banner" hidden role="status" aria-live="polite"></div>
+
+          <!-- Type Filter & Count -->
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filter by firmware image type">
+              <button type="button" class="pill pill--filter is-active" data-kind-filter="all" aria-pressed="true">All Types</button>
+              <button type="button" class="pill pill--filter" data-kind-filter="sys" aria-pressed="false">Update</button>
+              <button type="button" class="pill pill--filter" data-kind-filter="rec" aria-pressed="false">Recovery</button>
+              {{INCOMPLETE_FILTER_HTML}}
+            </div>
+            <div class="filter-meta">
+              <span id="visible-count" class="visible-count">Showing {{TOTAL_ENTRIES}} of {{TOTAL_ENTRIES}} images</span>
+              <button type="button" id="reset-filters" class="link-btn" hidden>Reset filters</button>
+            </div>
+          </div>
+
+          <!-- Major Version Filter Pills -->
+          <div class="section-pills" role="group" aria-label="Filter by major firmware version">
+            {{SECTION_PILLS_HTML}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Firmware Tables -->
+    <section class="catalog-section" aria-label="PlayStation 5 firmware checksum tables">
+      <div class="container">
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-state-title">No matching firmware images found</div>
+          <p class="empty-state-desc">
+            Try clearing your search query or switching back to <strong>All Types</strong> and <strong>All Versions</strong>.
+          </p>
+          <button type="button" class="btn btn--primary" id="empty-reset">Show All Firmware</button>
+        </div>
+
+        <div id="catalog-sections" class="catalog-sections">
+          {{SECTIONS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Verification Commands -->
+    <section class="info-section" id="verify" aria-labelledby="verify-heading">
+      <div class="container">
+        <div class="info-header">
+          <h2 id="verify-heading" class="info-title">How to Verify Your Downloaded <code>PS5UPDATE.PUP</code></h2>
+          <p class="info-subtitle">
+            Compute the SHA-256 or MD5 digest locally on your computer, then paste the output into the search bar above for instant verification.
+          </p>
+        </div>
+
+        <div class="cmd-grid">
+          <article class="cmd-card">
+            <div class="cmd-card-head">
+              <h3>Windows (PowerShell)</h3>
+              <span class="cmd-tag">Built-in</span>
+            </div>
+            <div class="cmd-block">
+              <code>Get-FileHash PS5UPDATE.PUP -Algorithm SHA256</code>
+              <button type="button" class="copy-btn" data-copy="Get-FileHash PS5UPDATE.PUP -Algorithm SHA256" aria-label="Copy PowerShell SHA-256 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <div class="cmd-block">
+              <code>Get-FileHash PS5UPDATE.PUP -Algorithm MD5</code>
+              <button type="button" class="copy-btn" data-copy="Get-FileHash PS5UPDATE.PUP -Algorithm MD5" aria-label="Copy PowerShell MD5 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="cmd-card">
+            <div class="cmd-card-head">
+              <h3>macOS (Terminal)</h3>
+              <span class="cmd-tag">Built-in</span>
+            </div>
+            <div class="cmd-block">
+              <code>shasum -a 256 PS5UPDATE.PUP</code>
+              <button type="button" class="copy-btn" data-copy="shasum -a 256 PS5UPDATE.PUP" aria-label="Copy macOS SHA-256 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <div class="cmd-block">
+              <code>md5 PS5UPDATE.PUP</code>
+              <button type="button" class="copy-btn" data-copy="md5 PS5UPDATE.PUP" aria-label="Copy macOS MD5 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="cmd-card">
+            <div class="cmd-card-head">
+              <h3>Linux</h3>
+              <span class="cmd-tag">coreutils</span>
+            </div>
+            <div class="cmd-block">
+              <code>sha256sum PS5UPDATE.PUP</code>
+              <button type="button" class="copy-btn" data-copy="sha256sum PS5UPDATE.PUP" aria-label="Copy Linux SHA-256 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <div class="cmd-block">
+              <code>md5sum PS5UPDATE.PUP</code>
+              <button type="button" class="copy-btn" data-copy="md5sum PS5UPDATE.PUP" aria-label="Copy Linux MD5 command">
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Update List URL Anatomy -->
+    <section class="info-section info-section--tinted" id="update-urls" aria-labelledby="urls-heading">
+      <div class="container">
+        <div class="anatomy-card">
+          <div class="anatomy-main">
+            <span class="anatomy-eyebrow">Technical Reference</span>
+            <h2 id="urls-heading" class="info-title">Sony Official <code>updatelist.xml</code> URL Anatomy</h2>
+            <p class="info-subtitle">
+              Sony distributes official PS5 firmware metadata using a constant obfuscated path segment across 8
+              regions (<code>au</code>, <code>br</code>, <code>cn</code>, <code>jp</code>, <code>ru</code>,
+              <code>sa</code>, <code>uk</code>, <code>us</code>), all advertising identical firmware binaries.
+              The <code>sys_&lt;SHA256&gt;</code> and <code>rec_&lt;SHA256&gt;</code> directory segments match
+              the SHA-256 checksums listed in this catalog.
+            </p>
+            <div class="anatomy-code">
+              <code>http://f&lt;REGION&gt;01.ps5.update.playstation.net/update/ps5/official/tJMRE80IbXnE9YuG0jzTXgKEjIMoabr6/list/&lt;REGION&gt;/updatelist.xml</code>
+            </div>
+          </div>
+          <div class="anatomy-side">
+            <a class="btn btn--primary" href="{{REPO_URL}}/tree/main/investigations/update-url-regions" target="_blank" rel="noopener noreferrer">
+              Read URL Investigation ↗
+            </a>
+            <a class="btn btn--secondary" href="{{REPO_URL}}/tree/main/updatelists" target="_blank" rel="noopener noreferrer">
+              Browse Archived XMLs ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Proper Multi-Column PlayStation-Inspired Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <span class="brand-emblem brand-emblem--sm" aria-hidden="true">
+              <svg viewBox="0 0 40 36" width="36" height="32" fill="none">
+                <rect width="40" height="36" rx="8" fill="#0070D1"/>
+                <text x="20" y="23.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" letter-spacing="-0.4" fill="#ffffff">PS5</text>
+              </svg>
+            </span>
+            <div>
+              <div class="footer-brand-title">PS5 Official Firmware List</div>
+              <div class="footer-brand-host">ps5.mewx.org</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Open-source, automatically generated PlayStation 5 official firmware checksum reference.
+            Every entry is parsed directly from the repository's <code>README.md</code> without duplicating data.
+          </p>
+          <p class="footer-meta">
+            Last built: <time datetime="{{GENERATED_AT}}">{{GENERATED_AT}}</time>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#latest">Latest Firmware ({{LATEST_VERSION}})</a></li>
+            <li><a href="#firmware-list">Full Checksum Table</a></li>
+            <li><a href="#verify">Local Verification Guide</a></li>
+            <li><a href="#update-urls">Update List URL Anatomy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Data &amp; Source</h3>
+          <ul class="footer-links">
+            <li><a href="firmwares.json">Full Catalog JSON</a></li>
+            <li><a href="latest.json">Latest Release JSON</a></li>
+            <li><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li>
+            <li><a href="{{REPO_URL}}/pulls" target="_blank" rel="noopener noreferrer">Contribute via Pull Request ↗</a></li>
+            <li><a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">Report an Issue ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">References</h3>
+          <ul class="footer-links">
+            <li><a href="{{OFFICIAL_DOWNLOAD_URL}}" target="_blank" rel="noopener noreferrer">Official PS5 System Software ↗</a></li>
+            <li><a href="https://darthsternie.net/ps5-firmwares/" target="_blank" rel="noopener noreferrer">Darthsternie PS5 Archive ↗</a></li>
+            <li><a href="https://www.psdevwiki.com/ps5/Official_Firmware" target="_blank" rel="noopener noreferrer">PSDevWiki Official Firmware ↗</a></li>
+            <li><a href="{{REPO_URL}}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          © {{CURRENT_YEAR}} MewX &amp; Contributors · Apache-2.0 License. Unofficial community-maintained
+          checksum index — not affiliated with, endorsed by, or connected to Sony Interactive Entertainment Inc.
+          PlayStation and PS5 are registered trademarks of Sony Interactive Entertainment Inc.
+        </p>
+        <a class="back-to-top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Copy Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/app.js?v={{JS_VERSION}}" defer></script>
+</body>
+</html>
