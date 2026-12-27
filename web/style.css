@@ -99,7 +99,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -174,7 +174,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 32px;
+  min-height: 36px;
 }
 
 .utility-wordmark {
@@ -234,14 +234,14 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  min-height: 64px;
+  gap: 28px;
+  min-height: 76px;
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   color: var(--text-primary);
   text-decoration: none;
 }
@@ -257,7 +257,7 @@ a:hover {
 }
 
 .brand-title {
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -266,14 +266,14 @@ a:hover {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .nav-link {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
   transition: color 0.15s ease, background 0.15s ease;
 }
@@ -361,18 +361,6 @@ a:hover {
 
 .btn--ghost-dark:hover {
   background: rgba(255, 255, 255, 0.16);
-}
-
-.btn--nav-cta {
-  margin-left: 8px;
-  padding: 9px 16px;
-  font-size: 13px;
-  background: #0070d1;
-  color: #ffffff;
-}
-
-.btn--nav-cta:hover {
-  background: #0054a6;
 }
 
 /* Streamlined, Airy Hero Section */
@@ -1366,10 +1354,6 @@ a:hover {
 
   .primary-nav.is-open {
     display: flex;
-  }
-
-  .btn--nav-cta {
-    margin: 6px 0 0;
   }
 
   .controls-section {
